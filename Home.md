@@ -10,4 +10,4 @@ The following languages are supported or in development:
 
 In addition to platform independent tooling, the xlang project includes tooling to support similar functionality on platform-specific API surfaces. On Windows, this includes tools to produce projections similar to the xlang projections for types implemented using the Windows Runtime type system.
 * [C++ /WinRT](cppwinrt)
-* [Python /WinRT(pthyonwinrt)
+* [Python /WinRT](pthyonwinrt)
