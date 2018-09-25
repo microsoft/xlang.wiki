@@ -1,0 +1,3 @@
+The langworthy tooling to support the Windows Runtime projection of C++ types is an evolution of earlier version of the [C++ /WinRT](https://github.com/microsoft/cppwinrt) project.
+
+Starting with the Windows 10 April 2018 Update, the C++ projection for Windows Runtime types as well as the cppwinrt.exe tool can be found in the corresponding Windows SDK. The source code for cppwinrt.exe contained in the xlang repository represents development on the tool subsequent to the Windows 10 October 2018 Update. Prior to that time, it was developed as a closed-source project internally at Microsoft.
