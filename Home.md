@@ -7,3 +7,7 @@ This project provides cross-platform tools and libraries to enable interoperabil
 The following languages are supported or in development:
 * [Python](xlang-python)
 * [C++](xlang-cpp)
+
+In addition to platform independent tooling, the xlang project includes tooling to support similar functionality on platform-specific API surfaces. On Windows, this includes tools to produce projections similar to the xlang projections for types implemented using the Windows Runtime type system.
+* [C++ /WinRT](cppwinrt)
+* [Python /WinRT(pthyonwinrt)
