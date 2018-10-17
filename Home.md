@@ -4,6 +4,8 @@ This project provides cross-platform tools and libraries to enable interoperabil
 
 [An overview of the Xlang project](https://github.com/Microsoft/xlang/blob/master/design_notes/XDN01%20-%20A%20Strategy%20for%20Language%20Interoperability.md)
 
+See the [project FAQ](xlang-faq) for common questions about what this project is all about.
+
 The following languages are supported or in development:
 * [Python](xlang-python)
 * [C++](xlang-cpp)
