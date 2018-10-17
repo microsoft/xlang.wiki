@@ -11,7 +11,7 @@ The scope of the xlang project is only a type system and build tools. The APIs a
 ### Does xlang include or require COM, DCOM, or OLE?
 xlang is independent from COM, DCOM, and OLE, though it borrows many concepts from COM. A few specific design decisions under consideration may improve interoperability with COM on Windows.
 
-### How xlang different from SWIG?
+### How is xlang different from SWIG?
 SWIG is a great system for accessing C or C++ code from a wide range of languages. It does this by processing header definitions annotated with metadata to produce a wide range of wrappers for different languages. If your goal is to call C or C++ functions from other languages, SWIG might be a great choice. 
 
 xlang maps from any supported language to any number of other supported languages. No C or C++ code is required to either produce or consume functionality, though C++ is fully supported if you would like to use it.
