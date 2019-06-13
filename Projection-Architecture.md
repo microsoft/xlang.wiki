@@ -29,6 +29,9 @@ This is the approach used in the development of a new, CLR-independent C# projec
 
 ## Natural Mappings
 
+## The C++ /WinRT Shortcut
+Many languages provide a mechanism to expose objects from other programming languages into that language using a C or C++ interop layer. As with the python projection, leveraging the C++ /WinRT projection as a building block can save a lot of effort, because you can skip some of the basic mapping steps from ABI to high-level constructs. E.g. you can generate code to call the runtime class methods rather than focusing on the individual interfaces that make up the runtime class. This also provides many performance optimizations such as factory caching without additional effort.
+
 # Getting Metadata
 IDL3 tools exist (or are in development) for Windows Runtime and xlang type systems, and any projection can initially lean on those to get metadata. However, developers often appreciate a single source file solution for defining types. For languages that support a machine-readable definition of types, such as .NET or Java, it's possible to build a tool that can take an .NET or Java compiled bytecode and produce matching metadata and adapter code.
 
