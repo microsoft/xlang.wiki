@@ -9,14 +9,13 @@ Languages that do not support object oriented constructs can still host an xlang
 
 A key component of any projection is to carefully avoid data loss while still providing a natural experience. Sometimes this can require creative engineering. For instance, the Windows Runtime has an intrinsic type GUID, which is a 128-bit value. In C & C++, it's typically represented as a union allowing access to the bits in different-sized chunks. JavaScript has no such construct, but it could still be represented as a struct. The Microsoft Chakra support for WinRT treats GUIDs as a special intrinsic type, which leads to the question of how to create them. The Windows Runtime APIs now include a [method for creating GUIDs](https://docs.microsoft.com/en-us/uwp/api/windows.foundation.guidhelper) as part of the system for just this purpose.
 
-The Windows Runtime and xlang also support full [IEEE 754 Floating Point](https://en.wikipedia.org/wiki/IEEE_754) numbers. Projections should be careful to preserve full bit-perfect fidelity of these numbers when unmodified by the projection. That is, consider this psuedo-code: 
+The Windows Runtime and xlang also support full [IEEE 754 Floating Point](https://en.wikipedia.org/wiki/IEEE_754) numbers. Projections should be careful to preserve full bit-perfect fidelity of these numbers when unmodified by the projection. That is, consider this psuedo-code where x is a Windows Runtime type: 
 
-    var value = x->GetDouble()
-    x->SetDouble(value)
-    var value2 = x->GetDouble()
-    assert(value == value2)
+    var value = x->RealNumber
+    x->RealNumber = value
+    assert(value == x->RealNumber)
 
-In a language that uses an alternate representation (e.g. 56 bit floating point values), this code could potentially fail.
+In a language that uses an alternate representation (e.g. 56 bit floating point values) and precision isn't managed carefully, this code could potentially fail.
 
 # COM Apartments
 The xlang type system does not require or rely on COM apartments. Projections for xlang do not need to take this into consideration.
