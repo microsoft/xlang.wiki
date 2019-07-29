@@ -4,7 +4,7 @@ However, there is a limitation in Visual Studio that prevents adding a project-p
 
 * [Bug 854753](https://devdiv.visualstudio.com/DevDiv/_workitems/edit/854753): [Feedback] A reference cannot be added because the two projects target different platforms.
 
-In the meantime, a workaround is to add the project reference manually, either to your app's vcxproj or propertysheet.props (if you have one). Here's a walkthrough with an example of an MFC Application referencing a C++/WinRT Windows Runtime component project.
+In the meantime, a workaround is to add the project reference manually. Here's a walk through with an example of an MFC Application referencing a C++/WinRT Windows Runtime component project.
 
 Using Visual Studio 2019, create a new solution with a Desktop MFC Application project:
 * File | New | Project | Search for "MFC App" (which is a C++ Windows Desktop application). Select it and click Next. Adjust any desired defaults appropriately (e.g. Create new solution) and click Finish.
