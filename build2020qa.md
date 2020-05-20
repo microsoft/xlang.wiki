@@ -25,3 +25,25 @@ It's taking a lot of work to retrofit this functionality, but the performance be
 ### I'm concerned that using the Windows Run Time will eventually force me to only use the Windows App Store to distribute my software. Are there any safeguards against such a possible scenario in your development roadmap?
 The Windows Runtime does not impose such a restriction. They're just a type of Windows API, and can be used by any application. There are differences in support for registration of your own WinRT types between UWP & desktop applications. However, this is phasing out. You can use [reg-free winrt](https://blogs.windows.com/windowsdeveloper/2019/04/30/enhancing-non-packaged-desktop-apps-using-windows-runtime-components/) to use winrt types from desktop applications. There's also an open source library that will allow you to leverage the same support on earlier versions of Windows using the same manifest schema.
 
+### In my experience, many (most?) Windows developers still think that WinRT is tied to the UWP app model - they haven't really paid attention since Windows 8. What's the best way (educational materials, documentation) to get those devs up to speed?
+You can point them at this comment? THE WINRT API MODEL IS INDEPENDENT OF UWP.
+
+More seriously though, an unambiguous statement of support is the [DualAPIPartition attribute](https://docs.microsoft.com/en-us/uwp/api/Windows.Foundation.Metadata.DualApiPartitionAttribute?view=winrt-18362). It indicates which APIs are available for UWP and desktop applications.
+
+### Are you planning to backport WinRT components support for WIn32 desktop apps to earlier versions of Windows 10/8.1? If yes, how?
+You can use [reg-free winrt](https://blogs.windows.com/windowsdeveloper/2019/04/30/enhancing-non-packaged-desktop-apps-using-windows-runtime-components/) to use winrt types from desktop applications. The story will continue to improve for this over time, but you can already write a single winrt component that will run on older versions of Win10, and perhaps 8.1, though more caution is required since there are bigger gaps in support for WinRT APIs from desktop apps. Many APIs that work in desktop apps in Windows 10 would have had issues in that scenario on Windows 8 due to dependencies on application identity & registration data. There has been a concerted effort to improve this.
+
+### What is the status of xlang (cross platform WinRT support).
+Plans change sometimes, and that's what happened to xlang. There were some non-public projects internal to Microsoft that had similar interests, but that interest dried up or was delayed, so we've temporarily parked the cross-language aspect of the project. The repo contains both Windows and cross-platform infrastructure, though, and if you look at the history, you'll see that we're continuing to improve & maintain the Windows aspects of the project.
+
+We're excited about the possibilities of cross-platform support as well, and hope we'll be able to get back to that aspect of the work in the future.
+
+### When should developers consider WinRT projections over the API directly?
+Some WinRT APIs are wrappers over existing functionality. Others are truly unique APIs that do not have a Win32 or COM equivalent. Often, when there is a Win32 equivalent, the WinRT APIs are tuned to provide better quality support for the appcontainer or UWP environments, so if that's a consideration, it's worth paying attention to the details. Of course, if you're writing code in a language other than C or C++, it may just be easier to use the WinRT API than the alternative.
+
+### How does DirectX fit into the picture?
+This could be one of two questions: "Is DirectX going to offer a WinRT API?", and "Is DirectX going to support UWP applications?". These are two independent variables. 
+
+DirectX uses a COM-like or nano-COM API model. It looks like COM at a glance, but doesn't strictly adhere to COM rules. The allows DirectX to make some very low-level optimizations that would not be possible in a strict COM API, and by extension, in a WinRT API.
+
+DirectX APIs can be use to build UWP-style applications. You can see samples of that [here](https://docs.microsoft.com/en-us/windows/uwp/gaming/directx-samples).
