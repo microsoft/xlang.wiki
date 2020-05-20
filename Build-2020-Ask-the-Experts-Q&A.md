@@ -74,7 +74,7 @@ WinRT APIs provide access to unique platform behavior and experiences. Although 
 ### Are C++/WinRT or Rust/WinRT good options to build full GUI apps, or is better to build GUI with C# and XAML and use C++/Rust to build non UI components?
 Eventually we expect C++ and Rust to be on par with C# but today the Xaml compiler provides superior support for C#. There are some situations where C++ offers some capabilities that are difficult or impossible to achieve in C#. For instance, binary stability of APIs across versions is easier to manage in C++ with IDL-based component definitions. Rust is still in active development, and if you were to try to build UI with it in it's current state (as of 5/20/2020) you would likely find many feature gaps.
 
-## Rust and WinRT
+## Rust (non-winrt related)
 ### C++ memory safety has been greatly improved with smart pointers in C++ 11 and beyond. Is Rust memory safety more suitable to systems programming than modern C++ and smart pointers?
 The C++ safety features are based on conventions. You have to follow the conventions even in modern C++, otherwise your code is unsafe. The C++ safety features are baked into the language design and enforced at compile time. Having said that, there are many factors that go into choosing a programming language for systems programming or any other scenario. There's no one right answer to this question.
 
@@ -93,5 +93,45 @@ As developers, we always want one more feature or tweak to our toolchain. Rust t
 ### What other projects within Microsoft use Rust?
 There's no catalog and we don't have full visibility into all projects happening across the company. However, there are uses within Microsoft in production code. Rust is still very young as programming languages go, so most teams that are interested are still approaching Rust cautiously and carefully assessing how suitable it is for their needs.
 
+## Rust (winrt-related)
 ### Is there any part of the WinRT written in Rust? If not, do you plan to use it in the future?
 Not at this time. We are continuing to actively assess Rust to deliver WinRT components, but have not committed to doing so yet.
+
+### Are there any plans to create an official rust library for non-winrt native win API methods? Is there a plans to expose Rust outside WinRT?
+There is definitely a need for some sort of solution in this space. We're actively exploring different options to fill this gap.
+
+### Can Rust directly and seamless consume Win32 C APIs? This has not always been easy with C#.
+Our experience so far has been that's it's pretty simple to do so.
+
+### Hi! I have question about tooling for Rust/WinRT. Will be available any tools for Visual Studio 2019? Will it work with msbuild solution system?
+We're currently leveraging VSCode. We're not aware of any specific Visual Studio plans to support Rust.
+
+### Can you call Rust Code from C#? Is there any plans to support something like that?
+Through WinRT you would be able to make calls in both directions. There are some special considerations involved in activating WinRT components written in C# from other languages. Support for this scenario has not yet been implemented for .NET 5.0, and does not exist in .NET 3.1, though there are ways to work around these limitations.
+
+### Rust lacks stable ABI at this time. WinRT is basically an ABI. What are your plans on Xlang and making it cross-platform? It could help a lot to have a stable ABI in Rust.
+See: https://github.com/microsoft/winrt-rs/issues/143
+
+### What's the relation between WinUI and WinRT?, will I be able to build WinUI apps with Rust?
+WinUI is built with WinRT and can be used from Rust.
+		
+### Any doc/tutorial suggestions for migrating legacy MFC C++ app w/WPF + C# + C++/CLI layer, to switch out C# layers with (did I clip something? … ) What was the name of the MS project Ryan mentioned that uses rust extensively and has stuff on github? Couldn't make it out the first time. Thanks.
+
+### Is Rust/WinRT feature complete or still in development?
+See https://github.com/microsoft/winrt-rs/
+
+### What is the status of Rust/WinRT? It this an "official" commitment of Microsoft towards the Rust programming language? Or is it more experimental/prototype
+This is a project in active development, as is always the case, Microsoft responds to trends in the marketplace, and may adjust priorities at any time. With that said, it's our full intention at this time to support a complete Rust projection, including support for UI development and type authoring.
+	
+### Is there performance difference when using Rust to call WinRT API compared by C#?
+Rust and C++ have comparable performance and tend to be marginally faster than calling WinRT APIs from C#. These are implementation details though, and are subject to change as the languages evolve. The parameter types involved in a call can also change the relative performance in different languages, since projections support different type mappings that may have different overhead.
+
+### What is the roadmap in WinRT regarding Rust and C++? Is Rust preferable to C++ nowadays? Do you replace components written in C++ with Rust? Are there components that must stay in C++ forever?
+We have no plans to deprecate C++ support. Both the Windows product team and our customers rely heavily on C++ /WinRT. We hope to see similar adoption of our Rust WinRT support. Neither is a replacement for the other though.
+
+## C++ WinRT
+### Do you have plans for improved build performance? Especially when using multiple projects with XAML UI and C++.
+C++ modules (when they arrive) will significantly help with this issue. We're looking forward to when we can light up this functionality.
+
+### Does C++/WinRT have same issues for not include headers in SDK as what was with C++/CX and do other languages have these issues?
+I'm not entirely certain which issues are being referred to here. That said, C++ /WinRT has no dependencies on the Windows SDK (aside from the metadata). This is an important step in being able to light up module support since modules don't export C++ macro definitions, which the SDK relies heavily on. C++ /WinRT carefully avoids collisions with SDK types and definitions so that the two coexist. I'm not aware of any issues related to this design.
