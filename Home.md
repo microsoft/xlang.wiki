@@ -15,3 +15,5 @@ In addition to platform independent tooling, the Xlang project includes tooling 
 * [Python/WinRT](pythonwinrt)
 
 If you're interested in writing or contributing to a projection, [here's some helpful information](Writing-a-Projection).
+
+We recently did a Q&A session at //Build 2020, and couldn't possibly answer every question during the session, but I've tried to capture as many as I can with answers [here](build2020qa).
