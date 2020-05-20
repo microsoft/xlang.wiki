@@ -8,3 +8,18 @@ I'm assuming that by WinAPI, you're referring to WIn32-style Windows APIs. You s
 Windows will continue to focus on primarily (but not exclusively) building new APIs as WinRT style APIs, since that provides a better programming experience and supports more Windows application developers.
 			
 Although there are exceptions, you can generally use any style of APIs in any style application. Desktop applications can use WinRT functionality, and UWP-style applications can use many Win32 functions.
+
+### Where is a good place to understand the Windows Runtime?
+We recognize that there's a lack of good content. There's no Windows Runtime equivalent to the Don Box "Essential COM" book. Even the [Wikipedia page](https://en.wikipedia.org/wiki/Windows_Runtime) could use a little work, but it's not a bad place to start. The Microsoft [documentation](https://docs.microsoft.com/en-us/windows/uwp/winrt-components/) also has some background that can be useful. We're looking into how to supplement what's out there though.
+
+### Were there any WinRT features/calls/conventions that were particularly difficult to represent in each of the languages?
+We addressed this a little in the talk. Every language presents unique challenges and opportunities. Coroutines are a common sticking point. Support in each language is a little different, and C++ support is so new that we've had to work with the Microsoft compiler team & contributors to the ISO C++ committee to really get it right. Events and properties map very nicely into some languages, but require a bit of masssaging to get right in others. For example C++ doesn't have a notion of a property getter / setter, so we had to choose a model that felt reasonable to a C++ developer, and that involved some debate.
+
+### Were there any early engineering decisions that you regret? Something that you would've done differently knowing what you know now?
+The single most painful decision was around versioning of interfaces. We maintain binary stability across versions in Windows interfaces so that applications keep working. Early in the design process for the Windows Runtime we considered using COM-style interface inheritance. However, we had various extensibility models, and ultimately decided we didn't want to use this mechanism too early in the process, so that it would be available as an escape hatch later to solve problems that, perhaps, we hadn't anticipated. So instead, every new version of an interface was a distinct interface, with it's own vtable (that contained only the new methods).
+
+Now, looking back, it's clear that we didn't need to keep that escape hatch, and that we've paid a significant performance penalty since it meant that object instances grew by a pointer with each version that introduced new methods (as well as other associated costs). that has added up over time. We've begun to address the problem by introducing the concept of "fastabi". Unfortunately, to realize the full benefit, we need projections to support it as well. C++ /WinRT has full support, and cswinrt should have support soon. It'll allow us to significantly collapse v-tables significantly, while using some dynamic behavior to maintain binary compatibility when needed. It also significantly reduces the overhead of working with non-sealed types like XAML objects. 
+
+It's taking a lot of work to retrofit this functionality, but the performance benefits are significant. When we get closer to rolling out support in Windows implementations, we'll write a bit more about how it works as well. Otherwise, the implementation is there in C++ /WinRT to see, but the details of the design are non-trivial to work out.
+
+
