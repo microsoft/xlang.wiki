@@ -148,3 +148,7 @@ The situation isn't fundamentally different. WinRT APIs are not garbage collecte
 
 ### How does C#/WinRT relate to the Microsoft.Windows.SDK.Contracts nuget packages? https://www.nuget.org/packages/Microsoft.Windows.SDK.Contracts
 C#/WinRT is the new C# language projection, which uses generated code and does not consume the metadata at runtime. The Contracts package contains the winmds needed by .NET desktop apps to reference WinRT components. .NET Framework does read the metadata directly at runtime.
+
+## Project Reunion
+### How does Project Reunion changes the trajectory around WinRT, Rust, C++, etc
+Project reunion is another customer of the Windows Runtime technology (yay!). There are only a handful of approaches to building binary-stable APIs that can be consumed by different tools. For Windows, we almost exclusively use Win32, COM, and WinRT. Most project reunion APIs will likely be WinRT-style APIs, and WinUI is a great example of this.
