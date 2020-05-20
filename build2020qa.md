@@ -47,3 +47,29 @@ This could be one of two questions: "Is DirectX going to offer a WinRT API?", an
 DirectX uses a COM-like or nano-COM API model. It looks like COM at a glance, but doesn't strictly adhere to COM rules. The allows DirectX to make some very low-level optimizations that would not be possible in a strict COM API, and by extension, in a WinRT API.
 
 DirectX APIs can be use to build UWP-style applications. You can see samples of that [here](https://docs.microsoft.com/en-us/windows/uwp/gaming/directx-samples).
+
+### Are there plans to improve IO and Windows.Storage APIs such as improving UX for broadFileSystemAccess or asking the user if the app can access a folder without the user choosing it first.
+We've heard this messaging load and clear from our community. See https://github.com/microsoft/ProjectReunion/issues/8.
+
+### Is there a plan to support [my favorite win32 APIs] in WinRT?
+There's no plan to port all existing libraries or APIs to WinRT. In general, we don't want to build out competing APIs to common library APIs for the various languages unless there's a reason to differentiate. We haven't always followed this model, but this is the current thinking. That said, the experience of programming for Windows in each supported language should be sufficiently complete to build valuable, useful apps, and we recognize that there are still some gaps.
+
+### Have you considered open sourcing a language projection so that the language community could contribute?
+We're continuing to move more and more of our tooling into the open source realm. For historical reasons, some tools (like midlrt) are harder to make open-source, though we hope to eventually get there with everything.
+
+* https://aka.ms/cswinrt 
+* https://aka.ms/cppwinrt 
+* https://aka.ms/rust
+
+### What other languages are you considering?
+Generally speaking, we want to meet our developers where they're at and help them build great applications that can light up on Windows with immersive, productive, engaging experiences. That means we need to make it easy to use the platform APIs in the languages and tools that they're using today. By developer count and app install, our top languages are clearly C++ and C#. However, Rust is gaining popularity and has appeal hence the [Rust WinRT](https://github.com/microsoft/winrt-rs) project. 
+
+JavaScript support is complicated by the diversity of runtimes. There's no easy way to write a single JavaScript projection that would support all JS runtimes. We are continuing to evaluate support for a JavaScript projection for one ore more runtimes.
+
+There are, of course, many other programming languages as well, and it's great to see the community interest in producing projections for different languages, such as the [node projection for WinRT](https://github.com/NodeRT/NodeRT), which our team has not been involved in.
+
+### What are the benefits of the WinRT app model in 2020 when one could simply code a cross-platform .NET app? What use cases are appropriate for using Rust/WinRT, etc?
+WinRT APIs provide access to unique platform behavior and experiences. Although there's some overlap between the .NET libraries and WinRT APIs, WinRT is not intended to compete with or replace the .NET libraries. Regardless of your choice of language, if you want to differentiate on Windows and leverage the platform to its fullest, there are likely some things that you won't be able to achieve writing strictly portable code.
+
+### Are C++/WinRT or Rust/WinRT good options to build full GUI apps, or is better to build GUI with C# and XAML and use C++/Rust to build non UI components?
+Eventually we expect C++ and Rust to be on par with C# but today the Xaml compiler provides superior support for C#. There are some situations where C++ offers some capabilities that are difficult or impossible to achieve in C#. For instance, binary stability of APIs across versions is easier to manage in C++ with IDL-based component definitions. Rust is still in active development, and if you were to try to build UI with it in it's current state (as of 5/20/2020) you would likely find many feature gaps.
