@@ -22,4 +22,6 @@ Now, looking back, it's clear that we didn't need to keep that escape hatch, and
 
 It's taking a lot of work to retrofit this functionality, but the performance benefits are significant. When we get closer to rolling out support in Windows implementations, we'll write a bit more about how it works as well. Otherwise, the implementation is there in C++ /WinRT to see, but the details of the design are non-trivial to work out.
 
+### I'm concerned that using the Windows Run Time will eventually force me to only use the Windows App Store to distribute my software. Are there any safeguards against such a possible scenario in your development roadmap?
+The Windows Runtime does not impose such a restriction. They're just a type of Windows API, and can be used by any application. There are differences in support for registration of your own WinRT types between UWP & desktop applications. However, this is phasing out. You can use [reg-free winrt](https://blogs.windows.com/windowsdeveloper/2019/04/30/enhancing-non-packaged-desktop-apps-using-windows-runtime-components/) to use winrt types from desktop applications. There's also an open source library that will allow you to leverage the same support on earlier versions of Windows using the same manifest schema.
 
