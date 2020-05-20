@@ -73,3 +73,25 @@ WinRT APIs provide access to unique platform behavior and experiences. Although 
 
 ### Are C++/WinRT or Rust/WinRT good options to build full GUI apps, or is better to build GUI with C# and XAML and use C++/Rust to build non UI components?
 Eventually we expect C++ and Rust to be on par with C# but today the Xaml compiler provides superior support for C#. There are some situations where C++ offers some capabilities that are difficult or impossible to achieve in C#. For instance, binary stability of APIs across versions is easier to manage in C++ with IDL-based component definitions. Rust is still in active development, and if you were to try to build UI with it in it's current state (as of 5/20/2020) you would likely find many feature gaps.
+
+## Rust and WinRT
+### C++ memory safety has been greatly improved with smart pointers in C++ 11 and beyond. Is Rust memory safety more suitable to systems programming than modern C++ and smart pointers?
+The C++ safety features are based on conventions. You have to follow the conventions even in modern C++, otherwise your code is unsafe. The C++ safety features are baked into the language design and enforced at compile time. Having said that, there are many factors that go into choosing a programming language for systems programming or any other scenario. There's no one right answer to this question.
+
+### Which versions of Windows do you foresee being a good fit for Rust (e.g., client, server, core system, embedded)?
+All of the SKUs listed should be a reasonable platform to develop for using Rust, though it's up to the Rust maintainers as to which SKUs they want to actively test for and support.
+		
+### Hi! I have question about tooling for Rust/WinRT. Will be available any tools for Visual Studio 2019? Will it work with msbuild solution system?
+At this time we're not aware of plans for msbuild support.
+
+### What was the learning curve for developers on the team moving to Rust? How was the adoption of the new language in the team which was working on a "legacy" code in a different language?
+Rust has a steep learning curve. In addition to syntax differences, the memory model for Rust is different enough that it steers you towards different design patterns. You may find that it's sometimes difficult to translate a great C++ component design 1:1 from C++ to Rust just by changing syntax. Even if you succeed, you find that the result is less pleasing in Rust.
+
+### What about Tooling on Windows for Rust (e.g. debuggers, profilers etc.)?
+As developers, we always want one more feature or tweak to our toolchain. Rust tools are less evolved than some of the C++ counterparts, but in their current state are generally sufficient to develop interesting & complex code.
+
+### What other projects within Microsoft use Rust?
+There's no catalog and we don't have full visibility into all projects happening across the company. However, there are uses within Microsoft in production code. Rust is still very young as programming languages go, so most teams that are interested are still approaching Rust cautiously and carefully assessing how suitable it is for their needs.
+
+### Is there any part of the WinRT written in Rust? If not, do you plan to use it in the future?
+Not at this time. We are continuing to actively assess Rust to deliver WinRT components, but have not committed to doing so yet.
