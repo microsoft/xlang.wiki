@@ -135,3 +135,16 @@ C++ modules (when they arrive) will significantly help with this issue. We're lo
 
 ### Does C++/WinRT have same issues for not include headers in SDK as what was with C++/CX and do other languages have these issues?
 I'm not entirely certain which issues are being referred to here. That said, C++ /WinRT has no dependencies on the Windows SDK (aside from the metadata). This is an important step in being able to light up module support since modules don't export C++ macro definitions, which the SDK relies heavily on. C++ /WinRT carefully avoids collisions with SDK types and definitions so that the two coexist. I'm not aware of any issues related to this design.
+
+## .NET & WinRT
+### Hi, this is a well known question to the group. From .NET dev point of view WinRT has been a let down, given the amount of Windows APIs kept as bare bones COM instead of being upgraded into Windows Runtime Components. Which forces us to use C++/CX to write wrappers ourselves, which only got worse with C++/WinRT lack of proper tooling. When can we expect to finally have all COM based APIs, specially DirectX, finally available as WinRT components to avoid such productivity loss?
+There's no practical way to just wrap all Win32 and COM APIs with Windows Runtime equivalents. However, we're aware of the pain points this causes and are actively exploring solutions. Rust developers face a similar issue.
+
+### We tried to integrate C# into our C++ application in the past, but found (in-memory) data sharing awkward - requiring COM or IPC constructs. Does Project Reunion make integration between native and .net easier?
+Most project reunion APIs will be WinRT style APIs and be callable directly from C#. Interoperability will be based on the C# winrt projection, which means that you won't need to deal with C#'s interop support directly.
+	
+### The current version of C# support for WinRT (built into .NET Framework) is plagues with memory issues. For example, I've struggled with GC not being able to resolve circular dependencies because of reference counting. How's the situation with C#/WinRT?
+The situation isn't fundamentally different. WinRT APIs are not garbage collected, they are reference counted much like COM objects. As a result careful use of weak references is required to avoid cycles in more complex object graphs.
+
+### How does C#/WinRT relate to the Microsoft.Windows.SDK.Contracts nuget packages? https://www.nuget.org/packages/Microsoft.Windows.SDK.Contracts
+C#/WinRT is the new C# language projection, which uses generated code and does not consume the metadata at runtime. The Contracts package contains the winmds needed by .NET desktop apps to reference WinRT components. .NET Framework does read the metadata directly at runtime.
