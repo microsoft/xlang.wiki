@@ -1,5 +1,4 @@
 # Build 2020 Ask the Experts Question and Answer
-(work in progress)
 
 ## General Design of WinRT
 ### Should we move from using WinApi in Desktop application and console application to use WinRT?
